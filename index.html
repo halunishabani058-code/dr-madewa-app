@@ -1,0 +1,161 @@
+index.html
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DR. MADEWA — Tiba Asili & Mafuta ya Masaji</title>
+  <style>
+    :root {
+      --green: #1b4332;
+      --green-dark: #0f291e;
+      --gold: #d4a373;
+      --cream: #fefae0;
+      --white: #ffffff;
+      --text: #1f2937;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--cream); color: var(--text); padding-bottom: 78px; }
+    header { background: var(--green); color: var(--white); padding: 18px 16px; position: sticky; top: 0; z-index: 10; }
+    header h1 { font-size: 1.25rem; letter-spacing: 0.4px; }
+    header p { font-size: 0.85rem; color: var(--gold); margin-top: 2px; }
+    .container { max-width: 640px; margin: 0 auto; padding: 16px; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .card { background: var(--white); border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 4px solid var(--gold); }
+    .card h2 { color: var(--green); font-size: 1.15rem; margin-bottom: 8px; }
+    .card h3 { color: var(--green); font-size: 1rem; margin-bottom: 6px; }
+    .btn-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; text-decoration: none; border: none; border-radius: 10px; padding: 12px 16px; font-weight: 600; font-size: 0.95rem; cursor: pointer; text-align: center; }
+    .btn-primary { background: var(--green); color: var(--white); flex: 1; }
+    .btn-gold { background: var(--gold); color: var(--green-dark); flex: 1; }
+    ul { padding-left: 18px; margin-top: 6px; line-height: 1.6; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--green); margin-top: 10px; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; }
+    .summary-box { background: #f8fafc; border: 1px dashed var(--green); border-radius: 10px; padding: 12px; margin-top: 12px; white-space: pre-line; font-size: 0.9rem; }
+    nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--green-dark); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 20; }
+    nav.bottom-nav button { background: none; border: none; color: #cbd5e1; font-size: 0.78rem; padding: 6px 8px; border-radius: 8px; cursor: pointer; flex: 1; }
+    nav.bottom-nav button.active { background: var(--green); color: var(--gold); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>DR. MADEWA</h1>
+    <p>Tiba Asili &amp; Mafuta ya Masaji • 0703 114 194</p>
+  </header>
+
+  <main class="container">
+    <section id="tab-home" class="tab active">
+      <div class="card">
+        <h2>Karibu Dr. Madewa</h2>
+        <p>Uzoefu wa miaka 18–19 katika ushauri wa tiba asili na uandaaji wa mafuta ya masaji ya asili.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="tel:+255703114194">Piga Simu</a>
+          <button class="btn btn-gold" onclick="openTab('booking')">Weka Miadi / Oda</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Huduma Kuu</h3>
+        <ul>
+          <li>Tiba Asili &amp; Ushauri wa Kitaalamu</li>
+          <li>Mafuta ya Masaji ya Asili</li>
+          <li>Matibabu ya Viungo &amp; Misuli</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tab-products" class="tab">
+      <div class="card">
+        <h2>Mafuta ya Masaji ya Asili</h2>
+        <p>Yameandaliwa kwa nta ya nyuki, mafuta ya nyonyo, mafuta ya zeituni, vitunguu saumu, karafuu, ndimu, na pilipili kichaa.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="orderProduct('Mafuta ya Masaji ya Asili')">Oda Sasa</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-booking" class="tab">
+      <div class="card">
+        <h2>Weka Miadi au Oda</h2>
+        <form id="bookingForm" onsubmit="buildSummary(event)">
+          <label for="name">Jina Lako</label>
+          <input id="name" required placeholder="Mfano: Juma Hassan" />
+
+          <label for="phone">Namba ya Simu</label>
+          <input id="phone" required placeholder="Mfano: 0712 000 000" />
+
+          <label for="service">Huduma / Bidhaa</label>
+          <select id="service">
+            <option value="Mafuta ya Masaji ya Asili">Mafuta ya Masaji ya Asili</option>
+            <option value="Tiba Asili & Ushauri">Tiba Asili &amp; Ushauri</option>
+            <option value="Matibabu ya Viungo & Misuli">Matibabu ya Viungo &amp; Misuli</option>
+          </select>
+
+          <label for="notes">Maelezo ya Ziada</label>
+          <textarea id="notes" rows="3" placeholder="Idadi ya chupa au muda unaopendelea"></textarea>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Tengeneza Ujumbe wa WhatsApp</button>
+            <button type="button" class="btn btn-gold" onclick="copySummary()">Nakili Ujumbe</button>
+          </div>
+        </form>
+        <div id="summary" class="summary-box" style="display:none;"></div>
+      </div>
+    </section>
+
+    <section id="tab-contact" class="tab">
+      <div class="card">
+        <h2>Mahali na Mawasiliano</h2>
+        <p><strong>Eneo:</strong> Goba – Njia Nne / Kinondoni Madale, Dar es Salaam</p>
+        <p><strong>Simu / WhatsApp:</strong> 0703 114 194</p>
+        <p><strong>Masaa ya Kazi:</strong> Jumatatu – Jumamosi, 08:00 – 19:00</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="tel:+255703114194">Piga 0703 114 194</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="active" onclick="openTab('home', this)">Nyumbani</button>
+    <button onclick="openTab('products', this)">Bidhaa</button>
+    <button onclick="openTab('booking', this)">Miadi</button>
+    <button onclick="openTab('contact', this)">Mawasiliano</button>
+  </nav>
+
+  <script>
+    function openTab(name, btn) {
+      document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        const idx = { home: 0, products: 1, booking: 2, contact: 3 }[name];
+        document.querySelectorAll('nav.bottom-nav button')[idx].classList.add('active');
+      }
+    }
+    function orderProduct(productName) {
+      document.getElementById('service').value = productName;
+      openTab('booking');
+    }
+    function buildSummary(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const notes = document.getElementById('notes').value.trim();
+      const text = `Habari Dr. Madewa (0703 114 194),\nJina: ${name}\nSimu: ${phone}\nHuduma/Bidhaa: ${service}\nMaelezo: ${notes || 'Hakuna'}`;
+      const box = document.getElementById('summary');
+      box.textContent = text;
+      box.style.display = 'block';
+    }
+    function copySummary() {
+      const box = document.getElementById('summary');
+      if (!box.textContent) return;
+      navigator.clipboard?.writeText(box.textContent);
+      alert('Ujumbe umenakiliwa. Bandika kwenye WhatsApp kwenda 0703 114 194.');
+    }
+  </script>
+</body>
+</html>
